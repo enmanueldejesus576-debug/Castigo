@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Control de Infracciones</title>
+</head>
+<body style="font-family: Arial; text-align: center;">
+
+<h2>📋 Control de Infracciones</h2>
+
+Nombre: <input id="nombre"><br><br>
+
+Infracciones menores: <input id="menores" type="number"><br><br>
+Infracciones mayores: <input id="mayores" type="number"><br><br>
+
+<button onclick="calcular()">Calcular Castigo</button>
+
+<h3 id="resultado"></h3>
+
+<script>
+function calcular() {
+  let menores = document.getElementById("menores").value;
+  let mayores = document.getElementById("mayores").value;
+
+  let tiempo = (menores * 30) + (mayores * 60);
+
+  let castigo = "";
+
+  if (mayores >= 3) {
+    castigo = "1 día sin dispositivos";
+  } else if (menores >= 5) {
+    castigo = "12 horas sin dispositivos";
+  } else {
+    castigo = tiempo + " minutos sin dispositivos";
+  }
+
+  document.getElementById("resultado").innerText =
+    "Castigo: " + castigo;
+}
+</script>
+
+</body>
+</html>
